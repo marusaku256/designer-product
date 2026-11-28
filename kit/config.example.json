@@ -1,0 +1,108 @@
+{
+  "corretor": {
+    "nome": "Nome do Corretor",
+    "expressao": "Corretora de imóveis",
+    "genero": "F",
+    "creci": {
+      "uf": "SP",
+      "numero": "000000",
+      "tipo": "F"
+    },
+    "conselho_nome": "Conselho Regional de Corretores de Imóveis de São Paulo",
+    "creci_url": "https://www.crecisp.gov.br",
+    "whatsapp": "5511900000000",
+    "foto": "assets/corretor.jpg"
+  },
+  "empreendimento": {
+    "nome": "Nome do Empreendimento",
+    "titulo_pagina": "Nome do Corretor · Corretora de imóveis · Nome do Empreendimento",
+    "meta_descricao": "Faça o passeio pelo Nome do Empreendimento com a corretora Nome do Corretor, CRECI-SP 000000-F.",
+    "hero": {
+      "kicker": "Nome do Empreendimento",
+      "h1": "Role a página e entre no seu próximo endereço.",
+      "p": "[Tipologia do PDF] em [bairro do PDF]. Eu te mostro cada detalhe, da rua até a sala."
+    },
+    "nota_imagens": "Imagens ilustrativas",
+    "nota_programa": null,
+    "fatos": [
+      {
+        "titulo": "[dormitórios]",
+        "sub": "[detalhe do PDF]"
+      },
+      {
+        "titulo": "[metragem]",
+        "sub": "[detalhe do PDF]"
+      },
+      {
+        "titulo": "[torres]",
+        "sub": "[detalhe do PDF]"
+      },
+      {
+        "titulo": "[bairro]",
+        "sub": "[distância do PDF]"
+      }
+    ],
+    "interesse": [
+      "[tipologia 1]",
+      "[tipologia 2]"
+    ]
+  },
+  "passeio": {
+    "intro_image": "assets/intro.jpg",
+    "frames_dir": "assets/frames",
+    "intro_fade": [
+      0.15,
+      0.24
+    ],
+    "video_start": 0.19,
+    "capitulos": [
+      {
+        "at": 0.11,
+        "rotulo": "A rua",
+        "titulo": "[título curto]",
+        "texto": "[uma frase com fato do PDF]"
+      },
+      {
+        "at": 0.3,
+        "rotulo": "A chegada",
+        "titulo": "[título curto]",
+        "texto": "[uma frase com fato do PDF]"
+      },
+      {
+        "at": 0.63,
+        "rotulo": "O lazer",
+        "titulo": "[título curto]",
+        "texto": "[uma frase com fato do PDF]"
+      },
+      {
+        "at": 0.97,
+        "rotulo": "O seu lar",
+        "titulo": "[título curto]",
+        "texto": "[uma frase com fato do PDF]",
+        "chips": [
+          "[fato]",
+          "[fato]"
+        ]
+      }
+    ],
+    "perks": [
+      {
+        "at": 0.05,
+        "to": 0.22,
+        "i": "walk",
+        "t": "[comodidade do PDF]",
+        "s": "[detalhe]"
+      },
+      {
+        "at": 0.53,
+        "to": 0.79,
+        "i": "pool",
+        "t": "[comodidade do PDF]",
+        "s": "[detalhe]"
+      }
+    ]
+  },
+  "mensagens": {
+    "visita": "Olá, Nome do Corretor! Fiz o passeio pelo Nome do Empreendimento no seu site e quero agendar uma visita."
+  }
+}

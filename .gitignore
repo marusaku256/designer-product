@@ -1,0 +1,6 @@
+# Dados de cliente NUNCA entram no repositório do produto (direito de imagem, LGPD, book da incorporadora).
+projetos/*
+!projetos/README.md
+__pycache__/
+*.pyc
+.DS_Store

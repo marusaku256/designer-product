@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{META_DESC}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/*
+VOICE: calma, confiante, de quem conhece o imóvel por dentro.
+IDEA: uma visita guiada; a rolagem é o passo do visitante.
+PICTURE: o vídeo do empreendimento ocupando a tela inteira, conduzido pela rolagem.
+COLOUR and TYPE: tinta quase preta, vidro claro sobre o vídeo, verde-lima do book como acento; Outfit + Inter.
+LAYOUT: palco fixo de tela cheia com capítulos em vidro, régua de progresso, e no fim a chamada para a visita.
+*/
+:root{color-scheme:dark;--ink:#f6f4ef;--muted:rgba(246,244,239,.78);--bg:#100e0c;--glass:rgba(16,14,12,.42);--line:rgba(255,255,255,.22);--accent:#c9e04f;--accent-ink:#17200a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:inherit}
+.glass{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -30px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s ease,background-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{background:#d8ec74}
+.btn-ghost{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* cabeçalho */
+.top{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px}
+.who{display:flex;flex-direction:column;line-height:1.2}
+.who b{font:600 18px Outfit,sans-serif}
+.who span{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.who em span{display:inline}
+@media (min-width:761px){.who em{white-space:nowrap}}
+.shield{width:15px;height:15px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* passeio */
+.tour{position:relative;height:900vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b0a09}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,9,8,.55) 0%,rgba(10,9,8,0) 30%,rgba(10,9,8,0) 55%,rgba(10,9,8,.75) 100%)}
+.chap{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(72px,12vh,120px);max-width:560px;padding:22px 26px;border-radius:24px;opacity:0;pointer-events:none;will-change:opacity,transform,filter}
+.chap small{display:block;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:6px}
+.chap h2{font-size:clamp(28px,3.4vw,40px)}
+.chap p{margin:10px 0 0;color:var(--muted);max-width:46ch}
+.heroshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,9,8,.82) 0%,rgba(10,9,8,.55) 45%,rgba(10,9,8,0) 80%)}
+@media (max-width:760px){.heroshade{background:linear-gradient(180deg,rgba(10,9,8,.35) 0%,rgba(10,9,8,.8) 45%,rgba(10,9,8,.6) 100%)}}
+.hero{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:96px max(5vw,16px) 120px;max-width:1240px;margin:0 auto;will-change:opacity,transform,filter}
+.hero .kick{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6.4vw,84px);max-width:13ch;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+.hero p{font-size:18px;color:var(--muted);max-width:44ch;margin:18px 0 0}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.hint i{width:24px;height:38px;border:2px solid rgba(255,255,255,.6);border-radius:14px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.rail{position:absolute;right:max(3vw,14px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;padding:14px 10px;border-radius:999px}
+.rail button{width:10px;height:10px;padding:0;border-radius:999px;border:0;background:rgba(255,255,255,.35);cursor:pointer;transition:height .3s ease,background-color .3s ease}
+.rail button.on{height:28px;background:var(--accent)}
+.perks{position:absolute;top:96px;right:calc(max(3vw,14px) + 44px);width:min(300px,34vw);display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.perk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;will-change:opacity,transform,filter;opacity:0}
+.perk svg{flex:none;width:34px;height:34px;padding:7px;border-radius:12px;background:rgba(201,224,79,.18);color:var(--accent)}
+.perk.off{display:none}
+.perk b{display:block;font:600 15px/1.2 Outfit,Inter,sans-serif}
+.perk span{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+@media (max-width:760px){.perks{top:86px;left:16px;right:16px;width:auto;flex-direction:row;flex-wrap:wrap;gap:8px}.perk{padding:8px 10px;gap:8px;border-radius:14px}.perk svg{width:26px;height:26px;padding:5px}.perk span{display:none}.perk b{font-size:13px}}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);width:0}
+.note{position:absolute;right:max(5vw,16px);bottom:14px;font-size:12px;color:rgba(255,255,255,.6)}
+.loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:var(--muted);transition:opacity .4s ease}
+
+/* segurança */
+.trust{position:relative;padding:clamp(72px,10vw,120px) max(5vw,16px);background:radial-gradient(1200px 500px at 85% 0%,rgba(201,224,79,.10),transparent 60%),#12100e}
+.trust .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.trust h2{font-size:clamp(32px,4vw,50px)}
+.trust .lead{color:var(--muted);font-size:17px;margin:16px 0 24px;max-width:46ch}
+.badge{display:flex;align-items:flex-end;gap:16px;padding:18px 20px;border-radius:22px;background:rgba(201,224,79,.08);border:1px solid rgba(201,224,79,.35)}
+.badge svg{width:46px;height:46px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.face{position:relative;flex:none;width:112px;height:168px}
+.face img{width:112px;height:168px;border-radius:18px;object-fit:cover;object-position:center top;border:2px solid var(--accent)}
+.badge .face svg{position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;padding:5px;border-radius:999px;background:#12100e;border:1px solid rgba(201,224,79,.5)}
+.host{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:15px;color:var(--muted)}
+.host img{width:56px;height:84px;border-radius:12px;object-fit:cover;object-position:center top;border:2px solid var(--accent);flex:none}
+.host b{display:block;color:var(--ink);font:600 16px Outfit,sans-serif}
+.badge b{display:block;font:600 20px/1.2 Outfit,sans-serif}
+.badge span{display:block;font-size:14px;color:var(--muted)}
+.verify{margin-top:16px}
+.verify small{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+.pillars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pillars li{padding:22px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+.pillars svg{width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pillars li:last-child:nth-child(odd){grid-column:1/-1}
+.pillars b{display:block;font:600 18px/1.25 Outfit,sans-serif;margin:12px 0 6px}
+.pillars span{font-size:15px;color:var(--muted)}
+@media (max-width:860px){.trust .wrap,.pillars{grid-template-columns:minmax(0,1fr)}}
+
+/* chamada final */
+.visit{position:relative;min-height:100vh;display:grid;place-items:center;padding:110px max(5vw,16px) 64px;overflow:hidden}
+.visit .bg{position:absolute;inset:-40px;background:url(frames/{{LAST_FRAME}}) center/cover;filter:blur(26px) brightness(.55) saturate(1.1);transform:scale(1.05)}
+.card{position:relative;width:min(1080px,100%);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);padding:clamp(22px,4vw,44px);border-radius:32px}
+.card h2{font-size:clamp(32px,4.2vw,52px)}
+.card .lead{color:var(--muted);margin:14px 0 20px;font-size:17px}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.facts li{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.facts b{display:block;font-weight:600}
+.facts span{font-size:14px;color:var(--muted)}
+.mcmv{font-size:14px;color:var(--muted);margin:14px 0 0}
+form{display:flex;flex-direction:column;gap:14px}
+.steps{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--muted)}
+.steps em{display:flex;gap:6px}
+.steps em i{display:block;width:22px;height:6px;border-radius:999px;background:rgba(255,255,255,.25)}
+.steps em i.on{background:var(--accent)}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input,select{min-height:48px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:var(--ink);font:500 16px Inter,sans-serif}
+select option{color:#111}
+input::placeholder{color:rgba(255,255,255,.55)}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,224,79,.25)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;color:var(--muted)}
+.check input{min-height:0;width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.err{margin:0;padding:10px 14px;border-radius:12px;background:rgba(255,110,90,.16);border:1px solid rgba(255,140,120,.45);color:#ffd8d0;font-size:15px}
+.ok{margin:0;font-size:14px;color:var(--muted)}
+footer{padding:28px max(5vw,16px) 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:rgba(246,244,239,.65);border-top:1px solid rgba(255,255,255,.1)}
+
+@media (max-width:760px){
+  .card{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .who span{font-size:12px}
+  #wa-top{padding:0 16px}
+  .chap{bottom:56px;padding:18px 20px}
+  .two,.facts{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.hint i::after{animation:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top glass">
+  <div class="who"><b>{{NOME}}</b><span><svg class="shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><em style="font-style:normal">{{EXPRESSAO}} · <span style="white-space:nowrap">{{CRECI}}</span></em></span></div>
+  <a class="btn btn-main" id="wa-top" href="#visita">Agendar visita</a>
+</header>
+
+<main>
+  <section class="tour" id="tour" aria-label="Passeio pelo {{EMP_NOME}}">
+    <div class="stage">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="shade"></div>
+      <p class="loading" id="loading">Preparando o passeio…</p>
+
+      <div class="heroshade" id="heroshade"></div>
+      <div class="hero" id="hero">
+        <p class="kick">{{HERO_KICK}}</p>
+        <h1>{{HERO_H1}}</h1>
+        <p>{{HERO_P}}</p>
+      </div>
+      <div class="hint" id="hint"><i></i>Role para começar</div>
+
+{{CHAPTERS}}
+
+      <div class="perks" id="perks" aria-hidden="true"></div>
+
+      <nav class="rail glass" aria-label="Capítulos do passeio">
+{{RAIL}}
+      </nav>
+      <div class="bar" id="bar"></div>
+      <span class="note">{{NOTA_IMAGENS}}</span>
+    </div>
+  </section>
+
+  <section class="trust" id="seguranca" aria-labelledby="seg-t">
+    <div class="wrap">
+      <div>
+        <h2 id="seg-t">Comprar imóvel exige confiança. Confira antes de tudo.</h2>
+        <p class="lead">Sou {{NOME}}, {{EXPRESSAO_MIN}} {{REGISTRADO}} no {{CONSELHO_NOME}}. Meu registro é público: você pode conferir em segundos no site oficial do conselho.</p>
+        <div class="badge">
+          {{FACE}}
+          <div><b>{{NOME}}</b><span>{{EXPRESSAO}} · {{CRECI}}</span></div>
+        </div>
+        <div class="verify">
+          <a class="btn btn-ghost" href="{{CRECI_URL}}" target="_blank" rel="noopener">Conferir meu registro no {{CRECI_SIGLA}}</a>
+          <small>No site do {{CRECI_SIGLA}}, abra a busca de corretores e pesquise pelo número {{CRECI_NUM}}.</small>
+        </div>
+      </div>
+      <ul class="pillars">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <b>Você fala direto comigo</b>
+          <span>O atendimento é pessoal, pelo meu WhatsApp <b style="display:inline;font:600 15px Inter,sans-serif;margin:0;white-space:nowrap">{{WA_DISPLAY}}</b>. Desconfie de quem usar meu nome por outro número.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          <b>Documentos explicados</b>
+          <span>Contrato, memorial descritivo e registro da incorporação lidos com você antes de assinar.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+          <b>Visita no local</b>
+          <span>Você conhece o empreendimento e o decorado pessoalmente, comigo, antes de decidir.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="visit" id="visita" aria-labelledby="visita-t">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="card glass">
+      <div>
+        <div class="host">{{HOST_IMG}}<div><b>{{NOME}}</b>{{EXPRESSAO}} · {{CRECI}}</div></div>
+        <h2 id="visita-t">Gostou do que viu? Vamos marcar a sua visita.</h2>
+        <p class="lead">Eu te acompanho na visita, tiro suas dúvidas sobre o financiamento e te ajudo a escolher a unidade certa para o seu orçamento.</p>
+        <ul class="facts">
+{{FACTS}}
+        </ul>
+        {{NOTA_PROGRAMA}}
+      </div>
+
+      <form id="lead" novalidate>
+        <div class="steps"><span id="step-l">Etapa 1 de 2 · Contato</span><em aria-hidden="true"><i class="on"></i><i id="dot2"></i></em></div>
+        <div id="s1">
+          <div class="two">
+            <label>Nome<input id="nome" type="text" autocomplete="name"></label>
+            <label>WhatsApp<input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+          </div>
+          <label class="check" style="margin-top:12px"><input id="ok" type="checkbox"><span>Autorizo {{NOME}} a usar estes dados apenas para falar comigo sobre o imóvel, conforme a LGPD.</span></label>
+        </div>
+        <div id="s2" hidden>
+          <p class="ok" id="hello"></p>
+          <div class="two" style="margin-top:12px">
+            <label>Interesse<select id="tipo"><option value="">Ainda não sei</option>{{INTERESSE_OPTIONS}}</select></label>
+            <label>Renda familiar<select id="renda"><option value="">Prefiro não informar</option><option>Até R$ 3 mil</option><option>R$ 3 mil a R$ 6 mil</option><option>R$ 6 mil a R$ 10 mil</option><option>Acima de R$ 10 mil</option></select></label>
+          </div>
+          <label style="margin-top:12px">Melhor dia para a visita<select id="dia"><option value="">A combinar</option><option>Dia de semana</option><option>Sábado</option><option>Domingo</option></select></label>
+        </div>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn btn-main" id="next" type="submit">Continuar</button>
+        <a class="btn btn-main" id="send" href="#" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a>
+        <button class="btn btn-ghost" id="back" type="button" hidden>Voltar</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>{{NOME}} · {{EXPRESSAO}} · {{CRECI}}</span>
+  <span>{{EMP_NOME}} · {{NOTA_IMAGENS}} · Informações sujeitas a alteração.</span>
+</footer>
+
+<script>
+{
+  const CFG = {{CFG_JSON}};
+  const WA = CFG.whatsapp;
+  const N = CFG.frames;
+  const RUA_OUT = CFG.intro_fade; // a foto de abertura se desfaz no vídeo neste trecho
+  const VSTART = CFG.video_start; // o vídeo começa a avançar aqui
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const tour = document.getElementById('tour');
+  const hero = document.getElementById('hero');
+  const heroshade = document.getElementById('heroshade');
+  const hint = document.getElementById('hint');
+  const bar = document.getElementById('bar');
+  const loading = document.getElementById('loading');
+  const chaps = [...document.querySelectorAll('.chap')];
+  const dots = [...document.querySelectorAll('.rail button')];
+  const frames = new Array(N);
+  const ICON = {
+    walk: '<path d="M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M12 9l-3 3 2 2M12 9l3 2 3-1"/>',
+    tower: '<path d="M5 21V5l7-2v18M12 8l7 2v11M8 9h1M8 13h1M8 17h1M15 13h1M15 17h1M3 21h18"/>',
+    gate: '<path d="M4 21V7h16v14M4 7l8-4 8 4M9 21v-9h6v9"/>',
+    car: '<path d="M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v2M17 19v2"/>',
+    bike: '<path d="M6 17a3 3 0 1 0 0 .01M18 17a3 3 0 1 0 0 .01M6 17l4-7h5l3 7M10 10l2 7"/>',
+    paw: '<path d="M8 10a1.5 2 0 1 0 0 .01M16 10a1.5 2 0 1 0 0 .01M11 7a1.5 2 0 1 0 0 .01M13 7a1.5 2 0 1 0 0 .01M8 17c0-3 2-5 4-5s4 2 4 5-2 2-4 2-4 1-4-2z"/>',
+    play: '<path d="M4 21h16M7 21V9l5-5 5 5v12M10 21v-5h4v5"/>',
+    fit: '<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',
+    pool: '<path d="M3 17c2 0 2-1 4.5-1s2.5 1 4.5 1 2-1 4.5-1 2.5 1 4.5 1M3 21c2 0 2-1 4.5-1s2.5 1 4.5 1 2-1 4.5-1 2.5 1 4.5 1M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/>',
+    sun: '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+    fire: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 2 0-2-1-3 0-5z"/>',
+    grill: '<path d="M4 10h16a8 8 0 0 1-16 0zM8 18l-2 3M16 18l2 3M9 3c-1 2 1 3 0 5M13 3c-1 2 1 3 0 5"/>',
+    work: '<path d="M3 7h18v12H3zM9 7V5h6v2M3 12h18"/>',
+    party: '<path d="M4 20l5-14 9 9zM14 4l1 2M19 9l2 1M17 3l-1 3"/>',
+    drop: '<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+    leaf: '<path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15zM5 19l7-7"/>',
+    floor: '<path d="M3 21h18M3 16h18M3 11h18M8 11v5M14 16v5M17 11v5"/>'
+  };
+  const PERKS = CFG.perks;
+  const perksEl = document.getElementById('perks');
+  perksEl.innerHTML = PERKS.map((k) => '<div class="perk glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICON[k.i] + '</svg><div><b>' + k.t + '</b><span>' + k.s + '</span></div></div>').join('');
+  const perkEls = [...perksEl.children];
+  const rua = new Image();
+  let loaded = 0, progress = 0, shown = 0, ticking = false;
+
+  const origem = (() => {
+    const q = new URLSearchParams(location.search);
+    return [q.get('utm_campaign'), q.get('utm_source'), q.get('utm_medium')].filter(Boolean).join(' / ') || 'site';
+  })();
+  const waLink = (msg) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg + ' (Origem: ' + origem + ')');
+
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ready = (img) => img && img.complete && img.naturalWidth > 0;
+
+  function cover(img, alpha, scale) {
+    const W = cv.width, H = cv.height;
+    const r = Math.max(W / img.naturalWidth, H / img.naturalHeight) * scale;
+    const w = img.naturalWidth * r, h = img.naturalHeight * r;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    ctx.globalAlpha = 1;
+  }
+
+  function nearest(i) {
+    for (let d = 0; d < N; d++) {
+      if (ready(frames[i - d])) return frames[i - d];
+      if (ready(frames[i + d])) return frames[i + d];
+    }
+    return null;
+  }
+
+  function draw() {
+    const p = progress;
+    const v = clamp((p - VSTART) / (1 - VSTART));
+    const f = nearest(Math.min(N - 1, Math.round(v * (N - 1))));
+    ctx.fillStyle = '#0b0a09';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    if (f) cover(f, 1, 1);
+    const ruaA = 1 - clamp((p - RUA_OUT[0]) / (RUA_OUT[1] - RUA_OUT[0]));
+    if (ruaA > 0 && ready(rua)) cover(rua, ruaA, 1 + 0.25 * clamp(p / RUA_OUT[1]));
+  }
+
+  function ui() {
+    const p = progress;
+    const h = clamp(p / 0.08);
+    hero.style.opacity = 1 - h;
+    heroshade.style.opacity = 1 - h;
+    hero.style.transform = 'translateY(' + (-40 * h) + 'px)';
+    hero.style.filter = 'blur(' + (8 * h) + 'px)';
+    hint.style.opacity = 1 - clamp(p / 0.03);
+    chaps.forEach((c) => {
+      const d = (p - parseFloat(c.dataset.at)) / 0.09;
+      const o = clamp(1 - Math.abs(d));
+      c.style.opacity = o;
+      c.style.transform = 'translateY(' + (-30 * d) + 'px)';
+      c.style.filter = 'blur(' + (8 * (1 - o)) + 'px)';
+      c.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
+    });
+    let active = -1;
+    dots.forEach((b, i) => { if (p >= parseFloat(b.dataset.go) - 0.09) active = i; });
+    dots.forEach((b, i) => b.classList.toggle('on', i === active));
+    bar.style.width = (p * 100) + '%';
+    PERKS.forEach((k, i) => {
+      const el = perkEls[i];
+      const inn = clamp((p - k.at) / 0.025);
+      const out = clamp((k.to - p) / 0.025);
+      const o = Math.min(inn, out);
+      el.classList.toggle('off', o <= 0.01);
+      el.style.opacity = o;
+      el.style.transform = 'translateX(' + (24 * (1 - o)) + 'px)';
+      el.style.filter = 'blur(' + (6 * (1 - o)) + 'px)';
+    });
+  }
+
+  function measure() {
+    const r = tour.getBoundingClientRect();
+    const total = tour.offsetHeight - window.innerHeight;
+    progress = clamp(-r.top / Math.max(1, total));
+  }
+
+  let target = 0;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame() {
+    ticking = false;
+    measure();
+    target = progress;
+    const diff = target - shown;
+    shown = reduce || Math.abs(diff) < 0.0004 ? target : shown + diff * 0.09;
+    progress = shown;
+    draw();
+    ui();
+    progress = target;
+    if (shown !== target) request();
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+
+  // amortece a rodinha do mouse: a página desliza até o destino em vez de pular
+  const fine = window.matchMedia('(pointer: fine)').matches;
+  if (fine && !reduce) {
+    let goal = window.scrollY, cur = window.scrollY, gliding = false, ours = false;
+    const maxY = () => document.documentElement.scrollHeight - window.innerHeight;
+    const glide = () => {
+      cur += (goal - cur) * 0.08;
+      if (Math.abs(goal - cur) < 0.5) cur = goal;
+      ours = true;
+      window.scrollTo(0, cur);
+      if (cur !== goal) requestAnimationFrame(glide); else gliding = false;
+    };
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      if (!gliding) { goal = cur = window.scrollY; }
+      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1;
+      const step = Math.max(-140, Math.min(140, e.deltaY * unit * 0.55));
+      goal = Math.max(0, Math.min(maxY(), goal + step));
+      if (!gliding) { gliding = true; requestAnimationFrame(glide); }
+    }, { passive: false });
+    window.addEventListener('scroll', () => { if (ours) { ours = false; return; } if (!gliding) { goal = cur = window.scrollY; } }, { passive: true });
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(cv.clientWidth * dpr);
+    cv.height = Math.round(cv.clientHeight * dpr);
+    request();
+  }
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', resize);
+
+  dots.forEach((b) => b.addEventListener('click', () => {
+    const total = tour.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: tour.offsetTop + parseFloat(b.dataset.go) * total, behavior: 'smooth' });
+  }));
+
+  // carregamento: foto da rua, primeiro quadro, depois o resto em ordem espaçada
+  const pad = (n) => String(n).padStart(3, '0');
+  function load(i) {
+    return new Promise((res) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = img.onerror = () => { loaded++; if (loaded > 6) loading.style.opacity = 0; request(); res(); };
+      img.src = 'frames/f' + pad(i + 1) + '.webp';
+      frames[i] = img;
+    });
+  }
+  rua.onload = request;
+  rua.src = CFG.intro_image;
+  const order = [];
+  for (let step = 32; step >= 1; step = Math.floor(step / 2)) {
+    for (let i = 0; i < N; i += step) if (!order.includes(i)) order.push(i);
+  }
+  if (!order.includes(N - 1)) order.push(N - 1);
+  (async () => {
+    const lanes = 6;
+    let k = 0;
+    await Promise.all(Array.from({ length: lanes }, async () => {
+      while (k < order.length) { const i = order[k++]; await load(i); }
+    }));
+  })();
+
+  resize();
+
+  // formulário em 2 etapas, que termina num link do WhatsApp
+  const $ = (id) => document.getElementById(id);
+  const form = $('lead'), err = $('err');
+  let step = 1;
+  const showErr = (t) => { err.textContent = t; err.hidden = !t; };
+  function message() {
+    const lines = [
+      CFG.msg_visita,
+      'Nome: ' + $('nome').value.trim(),
+      'WhatsApp: ' + $('whats').value.trim(),
+      'Interesse: ' + ($('tipo').value || 'Ainda não sei'),
+      'Renda familiar: ' + ($('renda').value || 'Prefiro não informar'),
+      'Melhor dia: ' + ($('dia').value || 'A combinar')
+    ];
+    return lines.join('\n');
+  }
+  function setStep(n) {
+    step = n;
+    $('s1').hidden = n !== 1;
+    $('s2').hidden = n !== 2;
+    $('next').hidden = n !== 1;
+    $('send').hidden = n !== 2;
+    $('back').hidden = n !== 2;
+    $('dot2').classList.toggle('on', n === 2);
+    $('step-l').textContent = n === 1 ? 'Etapa 1 de 2 · Contato' : 'Etapa 2 de 2 · Sua visita';
+    if (n === 2) {
+      $('hello').textContent = 'Ótimo, ' + ($('nome').value.trim().split(' ')[0] || '') + '! Estas informações são opcionais e me ajudam a preparar a sua visita.';
+      $('send').href = waLink(message());
+    }
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!$('nome').value.trim()) return showErr('Informe seu nome.');
+    if ($('whats').value.replace(/\D/g, '').length < 10) return showErr('Informe um WhatsApp com DDD.');
+    if (!$('ok').checked) return showErr('Marque a autorização para eu poder te chamar.');
+    showErr('');
+    setStep(2);
+  });
+  ['tipo', 'renda', 'dia'].forEach((id) => $(id).addEventListener('change', () => { $('send').href = waLink(message()); }));
+  $('back').addEventListener('click', () => setStep(1));
+}
+</script>
+</body>
+</html>
