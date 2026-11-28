@@ -132,17 +132,19 @@ async def rodar(cfg, dist, saida):
             if c['nome'] and c['nome'] not in await pg.evaluate("document.querySelector('header .who').innerText"):
                 falhas.append(f'[{tela}] nome do corretor ausente no topo')
 
-            # formulário de 2 etapas → link do WhatsApp com o número do config
-            await pg.fill('#nome', 'Teste Verificação')
-            await pg.fill('#whats', '11900000000')
-            await pg.check('#ok')
-            botao = pg.locator('#lead button:visible').first
-            await botao.click()
-            await pg.wait_for_timeout(400)
-            hrefs = await pg.evaluate("[...document.querySelectorAll('#lead a[href*=\"wa.me\"]')].map(a=>a.href)")
-            if not any(f"wa.me/{c['whatsapp']}?" in h for h in hrefs):
-                falhas.append(f'[{tela}] o formulário não chegou a um link wa.me/{c["whatsapp"]} (achei: {hrefs})')
-            await pg.screenshot(path=os.path.join(saida, f'{tela}-formulario-etapa2.png'))
+            # contato direto: TODO link .wa abre wa.me/<número do config>; número visível; 1 atalho por tipologia
+            links = await pg.evaluate("[...document.querySelectorAll('.wa')].map(a => a.href)")
+            ruins = [h for h in links if f"wa.me/{c['whatsapp']}?" not in h]
+            if not links or ruins:
+                falhas.append(f'[{tela}] link de WhatsApp errado ou ausente: {ruins or "nenhum .wa"}')
+            atalhos = await pg.evaluate("document.querySelectorAll('.chips-wa .wa').length")
+            if atalhos != len(cfg['empreendimento']['interesse']):
+                falhas.append(f'[{tela}] {atalhos} atalhos de interesse; esperado {len(cfg["empreendimento"]["interesse"])}')
+            d = c['whatsapp'][2:]
+            exib = f'({d[:2]}) {d[2:-4]}-{d[-4:]}'
+            if exib not in await pg.evaluate("document.getElementById('contato').innerText"):
+                falhas.append(f'[{tela}] número {exib} não aparece no bloco de contato')
+            await pg.screenshot(path=os.path.join(saida, f'{tela}-contato.png'))
 
             nota = cfg['empreendimento']['nota_imagens']
             if nota not in html:

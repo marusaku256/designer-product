@@ -2,7 +2,7 @@
 
 Do **book (PDF) de um empreendimento** a uma **landing page de corretor(a) de imóveis** em que o passeio em
 vídeo, guiado pela rolagem, é o tema — com CRECI em destaque, cards de comodidades no tempo do vídeo e
-formulário que leva o lead direto para o WhatsApp.
+contato de um toque direto no WhatsApp do corretor (sem formulário).
 
 É um **cérebro** para o Claude Code: a persona *designer-product* (em `CEREBRO.md`) mais as ferramentas
 (`kit/`). Para trabalhar, abra o Claude Code nesta pasta e peça para ele entrar no cérebro — ou use

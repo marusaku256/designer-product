@@ -8,6 +8,7 @@ rolando. Pedido de remoção se cumpre **procurando em todo lugar**: hero, capí
 meta description, título da página, mensagem do WhatsApp, `alt` das imagens, e o próprio vídeo (placa de rua).
 `grep -i` no `config.json` e no `dist/index.html` pelos termos antes de dizer que saiu.
 
-**Dados do lead (LGPD):** o formulário pede consentimento explícito antes de liberar a etapa 2; renda só em
-**faixa** com "Prefiro não informar"; os dados vão direto para o WhatsApp do corretor — o site não guarda
-nada. Não acrescente analytics/pixel sem o dono decidir.
+**Dados do lead (LGPD):** o site não coleta nada — não há formulário (removido a pedido do dono em
+2026-11-28: "hoje em dia ninguém preenche"). O visitante abre o WhatsApp do corretor por vontade própria.
+Não acrescente formulário, analytics ou pixel sem o dono decidir; se voltar formulário, ele exige
+consentimento explícito e renda só em faixa com "Prefiro não informar".

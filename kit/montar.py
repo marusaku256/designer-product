@@ -86,7 +86,7 @@ def validar(cfg, base):
             erros.append(f'empreendimento.fatos[{i}] precisa de titulo e sub')
     interesse = pega(cfg, f'{m}.interesse', erros, tipo=list) or []
     if not interesse:
-        erros.append('empreendimento.interesse: liste as tipologias (ex.: "1 dormitório")')
+        erros.append('empreendimento.interesse: liste as tipologias — viram atalhos de 1 toque para o WhatsApp (ex.: "1 dormitório")')
 
     p = 'passeio'
     intro = pega(cfg, f'{p}.intro_image', erros)
@@ -191,7 +191,7 @@ def montar(cfg_path, so_checar=False):
 
     facts = '\n'.join(f'          <li><b>{e(f["titulo"])}</b><span>{e(f["sub"])}</span></li>' for f in m['fatos'])
     nota_prog = f'<p class="mcmv">{e(m["nota_programa"])}</p>' if m.get('nota_programa') else ''
-    interesse = ''.join(f'<option>{e(x)}</option>' for x in m['interesse'])
+    interesse = ''.join(f'<a class="wa" data-int="{e(x)}" href="#" target="_blank" rel="noopener">{e(x)}</a>' for x in m['interesse'])
     wa = c['whatsapp']
     local = wa[2:]
     wa_display = f'({local[:2]}) {local[2:-4]}-{local[-4:]}'
@@ -211,7 +211,7 @@ def montar(cfg_path, so_checar=False):
         'HERO_H1': e(m['hero']['h1']), 'HERO_P': e(m['hero']['p']), 'CHAPTERS': '\n'.join(chapters),
         'RAIL': '\n'.join(rail), 'NOTA_IMAGENS': e(m['nota_imagens']), 'FACE': face, 'HOST_IMG': host,
         'WA_DISPLAY': e(wa_display), 'FACTS': facts, 'NOTA_PROGRAMA': nota_prog,
-        'INTERESSE_OPTIONS': interesse, 'LAST_FRAME': f'f{n:03d}.webp', 'CFG_JSON': cfg_json,
+        'INTERESSE_CHIPS': interesse, 'LAST_FRAME': f'f{n:03d}.webp', 'CFG_JSON': cfg_json,
     }
     with open(TEMPLATE, encoding='utf-8') as fh:
         out = fh.read()

@@ -15,6 +15,7 @@ Cada skill nasceu de um erro real e traz: **regra · caso · como fazer · como 
 | `kling-quadros` | transformar o MP4 em quadros |
 | `previa-nao-rola` | mostrar prévia ao dono; botão do WhatsApp |
 | `hidden-vs-display` | algo "escondido" aparecendo |
-| `endereco-e-privacidade` | endereço, LGPD, dados do lead |
+| `contato-direto` | botão de ação, número, WhatsApp |
+| `endereco-e-privacidade` | endereço, LGPD, o que o site coleta (nada) |
 | `verificar-antes-de-dizer-pronto` | antes de qualquer "pronto" |
 | `publicacao` | pôr no ar |

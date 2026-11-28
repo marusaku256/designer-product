@@ -1,6 +1,6 @@
 # ESTADO DO PRODUTO
 
-**Atualizado:** 2026-11-27 (sessão de fundação)
+**Atualizado:** 2026-11-28 (contato direto)
 
 ## O que é
 Cérebro + kit que leva o book (PDF) de um empreendimento a uma landing de corretor(a) com passeio em vídeo
@@ -14,7 +14,7 @@ guiado pela rolagem. Produto do Eduardo, para vender. Independente de qualquer o
 | `kit/preparar_imagens.py` | ✓ intro ampliada, foto 2:3 do topo | intro 843→1600 px; foto 400×600 |
 | `kit/montar.py` | ✓ fail-closed, gênero, CRECI, WhatsApp | reproduz a Rosalina a partir do config |
 | `kit/verificar.py` | ✓ desktop + celular, 16 capturas | passou na reprodução da Rosalina |
-| template | ✓ = Rosalina publicada + favicon vazio | — |
+| template | ✓ = Rosalina publicada: contato direto no WhatsApp (sem formulário), favicon vazio | verificar.py confere todos os links `.wa` |
 
 ## Não existe ainda (ver `PENDENCIAS.md`)
 - Teste de ponta a ponta com um book **novo** (só foi testado reproduzindo a Rosalina).

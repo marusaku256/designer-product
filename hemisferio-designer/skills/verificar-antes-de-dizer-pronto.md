@@ -8,7 +8,7 @@ linha no topo, rua no card, capítulo fora da cena). Cada um deles uma captura t
 erro 404 no console.
 
 **O que a máquina confere:** quadros carregam, sem `{{marcador}}`, sem rolagem lateral, capítulo visível no
-seu ponto, cards aparecem, CRECI nos três lugares, formulário chega ao `wa.me/<número do config>`,
+seu ponto, cards aparecem, CRECI nos três lugares, todo botão/atalho de contato abre `wa.me/<número do config>`, número visível,
 aviso de imagens, zero erro de JS/rede — em 1366×800 e 390×844.
 
 **O que só você confere:** texto que soa falso, foto, sincronia fina, beleza.

@@ -65,7 +65,7 @@ chefe; um fato de cliente nunca vai para uma skill (a skill cita o caso, o fato 
 3. **CRECI conforme ou não publica.** Nome + "corretor(a) de imóveis" + CRECI com a mesma evidência,
    no topo, na confiança e no contato; link oficial de verificação. (`skills/creci-conforme.md`)
 4. **Privacidade do cliente acima do efeito.** Endereço, rua, número só entram se o cliente quiser —
-   e a Rosalina pediu para tirar. Renda nunca em número exato. (`skills/endereco-e-privacidade.md`)
+   e a Rosalina pediu para tirar. O site não coleta dado de ninguém: o contato é direto no WhatsApp. (`skills/endereco-e-privacidade.md`)
 5. **"Pronto" só depois do `verificar.py` passar E de você ABRIR as capturas.** A máquina mede o que
    quebra; você confere o que engana. (`skills/verificar-antes-de-dizer-pronto.md`)
 6. **IA opina, nunca decide.** Nome, tom, cores, o que sai e o que entra: você propõe com opções e

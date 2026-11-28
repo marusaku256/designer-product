@@ -68,7 +68,7 @@ ser a mesma cena do quadro 1). `preparar_imagens.py foto` com a foto do corretor
 
 **Fazer:** preencher o `config.json` a partir do `kit/config.example.json` e do `FATOS.md`:
 hero (1 frase forte + 1 de apoio), 4 capítulos (título curto + 1 frase com fato do PDF), fatos da visita
-(número par), perks (comodidades do PDF, ícone da lista fechada), mensagem do WhatsApp.
+(número par), perks (comodidades do PDF, ícone da lista fechada), tipologias dos atalhos e a mensagem pronta do WhatsApp.
 Voz: **primeira pessoa do corretor** ("Eu te mostro…", "Eu te acompanho…"), calorosa, sem superlativo vazio.
 **Skills:** `so-dado-do-pdf`, `endereco-e-privacidade`, `CONFIG.md`.
 **PRONTO quando:** `montar.py --checar` passa e cada frase do config tem fato no `FATOS.md` ou veio do cliente.

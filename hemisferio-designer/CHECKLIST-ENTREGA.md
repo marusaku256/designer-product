@@ -15,7 +15,8 @@ Marque tudo antes de mandar o link ao dono. Item não marcado = não está pront
 ## Cliente
 - [ ] CRECI no topo, na confiança e no contato, com o mesmo destaque do nome
 - [ ] link de verificação aponta para o site oficial do conselho, com instrução de busca
-- [ ] WhatsApp é o do corretor (o link abre a conversa certa)
+- [ ] WhatsApp é o do corretor: topo, botão, número e atalhos abrem a conversa certa, com a mensagem pronta
+- [ ] número visível escrito (contato, topo no computador, rodapé)
 - [ ] nada que o cliente pediu para tirar: procurar em hero, capítulos, cards, fatos, meta, mensagem, alt
 - [ ] foto: cabeça inteira, ombros visíveis, autorizada
 

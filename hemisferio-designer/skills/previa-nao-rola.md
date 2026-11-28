@@ -8,5 +8,5 @@ scroll-timeline ficam parados.
 IntersectionObserver (funciona lá). Na Rosalina, como o passeio É o produto, a solução foi publicar um
 site independente para aprovação.
 
-**Também:** `window.open` falha no sandbox do artefato → o botão final do formulário é um `<a href="wa.me…">`
-atualizado ao vivo, não um `window.open`. O template já é assim; não "simplifique" para `window.open`.
+**Também:** `window.open` falha no sandbox do artefato → todo contato é um `<a href="wa.me…">`
+(link direto), nunca um `window.open`. O template já é assim; não "simplifique" para `window.open`.

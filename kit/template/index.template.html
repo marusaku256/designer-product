@@ -112,20 +112,19 @@ a{color:inherit}
 .facts span{font-size:14px;color:var(--muted)}
 .mcmv{font-size:14px;color:var(--muted);margin:14px 0 0}
 form{display:flex;flex-direction:column;gap:14px}
-.steps{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--muted)}
-.steps em{display:flex;gap:6px}
-.steps em i{display:block;width:22px;height:6px;border-radius:999px;background:rgba(255,255,255,.25)}
-.steps em i.on{background:var(--accent)}
-label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
-input,select{min-height:48px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:var(--ink);font:500 16px Inter,sans-serif}
-select option{color:#111}
-input::placeholder{color:rgba(255,255,255,.55)}
-input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,224,79,.25)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;color:var(--muted)}
-.check input{min-height:0;width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
-.err{margin:0;padding:10px 14px;border-radius:12px;background:rgba(255,110,90,.16);border:1px solid rgba(255,140,120,.45);color:#ffd8d0;font-size:15px}
-.ok{margin:0;font-size:14px;color:var(--muted)}
+.contact{display:grid;gap:14px;align-content:start}
+.contact .btn{width:100%;min-height:56px;font-size:17px}
+.wa-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);text-decoration:none;font:600 22px Outfit,sans-serif;letter-spacing:.01em}
+.num:hover{border-color:var(--accent)}
+.quick{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.chips-wa{display:flex;flex-wrap:wrap;gap:8px}
+.chips-wa a{padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--ink);text-decoration:none;font:600 14px Inter,sans-serif}
+.chips-wa a:hover{border-color:var(--accent);color:var(--accent)}
+.note{margin:0;font-size:13px;color:var(--muted)}
+.top-num{color:var(--ink);text-decoration:none;font:600 15px Inter,sans-serif;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:16px}
+@media (max-width:760px){.top-num{display:none}#wa-top{white-space:nowrap}.card{gap:18px}.card>div:first-child{display:contents}.card .lead{margin-bottom:0}.contact{order:1}.facts{order:2;margin:0}.mcmv{order:3;margin:0}}
 footer{padding:28px max(5vw,16px) 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:rgba(246,244,239,.65);border-top:1px solid rgba(255,255,255,.1)}
 
 @media (max-width:760px){
@@ -134,7 +133,7 @@ footer{padding:28px max(5vw,16px) 36px;display:flex;flex-wrap:wrap;justify-conte
   .who span{font-size:12px}
   #wa-top{padding:0 16px}
   .chap{bottom:56px;padding:18px 20px}
-  .two,.facts{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.hint i::after{animation:none}.btn:hover{transform:none}}
 </style>
@@ -143,7 +142,7 @@ footer{padding:28px max(5vw,16px) 36px;display:flex;flex-wrap:wrap;justify-conte
 
 <header class="top glass">
   <div class="who"><b>{{NOME}}</b><span><svg class="shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><em style="font-style:normal">{{EXPRESSAO}} · <span style="white-space:nowrap">{{CRECI}}</span></em></span></div>
-  <a class="btn btn-main" id="wa-top" href="#visita">Agendar visita</a>
+  <div class="top-act"><a class="top-num wa" href="#" target="_blank" rel="noopener">{{WA_DISPLAY}}</a><a class="btn btn-main wa" id="wa-top" href="#" target="_blank" rel="noopener">Agendar visita</a></div>
 </header>
 
 <main>
@@ -220,34 +219,19 @@ footer{padding:28px max(5vw,16px) 36px;display:flex;flex-wrap:wrap;justify-conte
         {{NOTA_PROGRAMA}}
       </div>
 
-      <form id="lead" novalidate>
-        <div class="steps"><span id="step-l">Etapa 1 de 2 · Contato</span><em aria-hidden="true"><i class="on"></i><i id="dot2"></i></em></div>
-        <div id="s1">
-          <div class="two">
-            <label>Nome<input id="nome" type="text" autocomplete="name"></label>
-            <label>WhatsApp<input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
-          </div>
-          <label class="check" style="margin-top:12px"><input id="ok" type="checkbox"><span>Autorizo {{NOME}} a usar estes dados apenas para falar comigo sobre o imóvel, conforme a LGPD.</span></label>
-        </div>
-        <div id="s2" hidden>
-          <p class="ok" id="hello"></p>
-          <div class="two" style="margin-top:12px">
-            <label>Interesse<select id="tipo"><option value="">Ainda não sei</option>{{INTERESSE_OPTIONS}}</select></label>
-            <label>Renda familiar<select id="renda"><option value="">Prefiro não informar</option><option>Até R$ 3 mil</option><option>R$ 3 mil a R$ 6 mil</option><option>R$ 6 mil a R$ 10 mil</option><option>Acima de R$ 10 mil</option></select></label>
-          </div>
-          <label style="margin-top:12px">Melhor dia para a visita<select id="dia"><option value="">A combinar</option><option>Dia de semana</option><option>Sábado</option><option>Domingo</option></select></label>
-        </div>
-        <p class="err" id="err" role="alert" hidden></p>
-        <button class="btn btn-main" id="next" type="submit">Continuar</button>
-        <a class="btn btn-main" id="send" href="#" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a>
-        <button class="btn btn-ghost" id="back" type="button" hidden>Voltar</button>
-      </form>
+      <div class="contact" id="contato">
+        <a class="btn btn-main wa" href="#" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.7l.8-1-1-2z"/></svg>Agendar visita pelo WhatsApp</a>
+        <a class="num wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp {{WA_DISPLAY}}"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.7l.8-1-1-2z"/></svg>{{WA_DISPLAY}}</a>
+        <p class="quick">Ou já me conte o que procura:</p>
+        <div class="chips-wa">{{INTERESSE_CHIPS}}</div>
+        <p class="note">Abre a conversa comigo no WhatsApp com a mensagem pronta. É só enviar.</p>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <span>{{NOME}} · {{EXPRESSAO}} · {{CRECI}}</span>
+  <span>{{NOME}} · {{EXPRESSAO}} · {{CRECI}} · WhatsApp {{WA_DISPLAY}}</span>
   <span>{{EMP_NOME}} · {{NOTA_IMAGENS}} · Informações sujeitas a alteração.</span>
 </footer>
 
@@ -453,46 +437,11 @@ footer{padding:28px max(5vw,16px) 36px;display:flex;flex-wrap:wrap;justify-conte
 
   resize();
 
-  // formulário em 2 etapas, que termina num link do WhatsApp
-  const $ = (id) => document.getElementById(id);
-  const form = $('lead'), err = $('err');
-  let step = 1;
-  const showErr = (t) => { err.textContent = t; err.hidden = !t; };
-  function message() {
-    const lines = [
-      CFG.msg_visita,
-      'Nome: ' + $('nome').value.trim(),
-      'WhatsApp: ' + $('whats').value.trim(),
-      'Interesse: ' + ($('tipo').value || 'Ainda não sei'),
-      'Renda familiar: ' + ($('renda').value || 'Prefiro não informar'),
-      'Melhor dia: ' + ($('dia').value || 'A combinar')
-    ];
-    return lines.join('\n');
-  }
-  function setStep(n) {
-    step = n;
-    $('s1').hidden = n !== 1;
-    $('s2').hidden = n !== 2;
-    $('next').hidden = n !== 1;
-    $('send').hidden = n !== 2;
-    $('back').hidden = n !== 2;
-    $('dot2').classList.toggle('on', n === 2);
-    $('step-l').textContent = n === 1 ? 'Etapa 1 de 2 · Contato' : 'Etapa 2 de 2 · Sua visita';
-    if (n === 2) {
-      $('hello').textContent = 'Ótimo, ' + ($('nome').value.trim().split(' ')[0] || '') + '! Estas informações são opcionais e me ajudam a preparar a sua visita.';
-      $('send').href = waLink(message());
-    }
-  }
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!$('nome').value.trim()) return showErr('Informe seu nome.');
-    if ($('whats').value.replace(/\D/g, '').length < 10) return showErr('Informe um WhatsApp com DDD.');
-    if (!$('ok').checked) return showErr('Marque a autorização para eu poder te chamar.');
-    showErr('');
-    setStep(2);
+  // contato direto: todo link .wa abre o WhatsApp com a mensagem pronta (sem formulário — decisão do dono, 2026-11-28)
+  document.querySelectorAll('.wa').forEach((el) => {
+    const int = el.dataset.int;
+    el.href = waLink(int ? CFG.msg_visita + '\nInteresse: ' + int : CFG.msg_visita);
   });
-  ['tipo', 'renda', 'dia'].forEach((id) => $(id).addEventListener('change', () => { $('send').href = waLink(message()); }));
-  $('back').addEventListener('click', () => setStep(1));
 }
 </script>
 </body>

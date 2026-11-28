@@ -28,7 +28,7 @@ este arquivo explica o porquê de cada campo.
 | `nota_imagens` | sempre algo como "Imagens ilustrativas" |
 | `nota_programa` | opcional (`null` se não houver) — ex.: MCMV, só se o cliente autorizar citar |
 | `fatos` | número **par** de `{titulo, sub}` — grade de 2 colunas no cartão da visita |
-| `interesse` | tipologias para o seletor do formulário |
+| `interesse` | tipologias — cada uma vira um atalho de 1 toque que abre o WhatsApp com "Interesse: …" na mensagem |
 
 ## passeio
 
@@ -45,7 +45,7 @@ este arquivo explica o porquê de cada campo.
 
 | campo | regra |
 |---|---|
-| `visita` | primeira linha da mensagem que o formulário manda no WhatsApp; o resto (nome, interesse, renda em faixa, dia) o site acrescenta |
+| `visita` | a mensagem pronta que todo botão de contato abre no WhatsApp do corretor (os atalhos acrescentam a linha "Interesse: …") |
 
 ## Faltou um ícone?
 

@@ -9,6 +9,8 @@ Fatos de cada cliente. As **lições** de ofício estão nas skills; aqui fica o
   O nome do repo ficou `rosa-ferrer` — o dono disse que não precisa renomear.
 - Pedidos dela que viraram regra: tirar endereço e nomes de rua; tirar o card "nenhum depósito" (pesado);
   ênfase em segurança/CRECI; mais busto na foto.
+- 2026-11-28 (pedido do dono): formulário trocado por contato direto no WhatsApp; número visível no topo,
+  no card e no rodapé; atalhos 1 dormitório / 2 dormitórios / 2 com suíte.
 - Pendências: ver `PENDENCIAS.md`.
 
 ## MM Serralheria — nov/2026
